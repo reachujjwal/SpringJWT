@@ -1,3 +1,5 @@
+package com.jwtImplementation.jwtImplementation.dto;
+
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

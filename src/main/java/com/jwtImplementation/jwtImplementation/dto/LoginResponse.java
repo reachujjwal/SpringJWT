@@ -1,3 +1,5 @@
+package com.jwtImplementation.jwtImplementation.dto;
+
 public class LoginResponse {
 
     private String token;

@@ -1,14 +1,28 @@
+package com.jwtImplementation.jwtImplementation.security;
+
 import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.filter.OncePerRequestFilter;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+
+import com.jwtImplementation.jwtImplementation.service.CustomUserDetailsService;
 
 @Component
 public class JwtFilter extends OncePerRequestFilter{
 
-    
+    @Autowired
     private JwtUtil jwtUtil;
 
-    public JwtFilter(JwtUtil jwtUtil){
-        this.jwtUtil = jwtUtil;
-    }
+    // public JwtFilter(JwtUtil jwtUtil){
+    //     this.jwtUtil = jwtUtil;
+    // }
 
     @Autowired
     private CustomUserDetailsService userDetailsService;
@@ -25,10 +39,10 @@ public class JwtFilter extends OncePerRequestFilter{
 
         if(authHeader!=null && authHeader.startsWith("Bearer ")){
 
-            String token = authHeader.subString(7);
+            String token = authHeader.substring(7);
             String username = jwtUtil.extractUsername(token);
             
-            if(username!=null && SecurityContextHolder.getContext.getAuthentication()==null){
+            if(username!=null && SecurityContextHolder.getContext().getAuthentication()==null){
 
                 UserDetails userDetails = userDetailsService.loadUserByUsername(username);
 
@@ -41,7 +55,7 @@ public class JwtFilter extends OncePerRequestFilter{
                             );
                     SecurityContextHolder
                             .getContext()
-                            .setAuthentication(auth)
+                            .setAuthentication(auth);
                 }
 
             }
